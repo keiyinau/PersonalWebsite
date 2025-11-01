@@ -1,0 +1,107 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+section {
+    padding: 40px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h2 {
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+}
+
+.project {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: white;
+}
+
+/* Make it responsive for mobile */
+@media (max-width: 600px) {
+    nav ul li {
+        display: block;
+        margin: 10px 0;
+    }
+}
+/* Add to previous styles.css */
+
+nav ul li a.active {
+    font-weight: bold;  /* Highlights current page in nav */
+}
+
+/* Back-to-top button */
+#back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #333;
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    display: none;  /* Hidden until scrolled */
+    cursor: pointer;
+}
+
+#nav-placeholder, #footer-placeholder {
+    margin: 0;
+}
+footer a {
+    color: white;  /* Or match your theme */
+    text-decoration: none;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+footer a.back-link {
+    font-weight: bold;
+}
+#projects-list {
+    counter-reset: project;  /* Resets the counter named 'project' to 0 for this section */
+}
+
+.project {
+    counter-increment: project;  /* Increments the counter for each .project div */
+}
+
+.project h2::before {
+    content: "Project " counter(project) ": ";  /* Prepends the auto-number before the h2 content */
+    font-weight: bold;  /* Optional: Match your h2 styling */
+}
